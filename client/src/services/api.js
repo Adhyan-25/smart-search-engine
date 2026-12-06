@@ -1,3 +1,4 @@
+import { demoAnalytics, demoAutocomplete, demoMetrics, demoSearch } from './demoData';
 const BASE = '/api/v1';
 
 async function apiRequest(path, options = {}) {
@@ -27,19 +28,19 @@ async function apiPost(path, body) {
 }
 
 export function fetchSearch(params) {
-  return apiGet('/search', params);
+  return apiGet('/search', params).catch(() => demoSearch(params));
 }
 export function fetchAutocomplete(q, limit = 8) {
-  return apiGet('/autocomplete', { q, limit });
+  return apiGet('/autocomplete', { q, limit }).catch(() => demoAutocomplete(q, limit));
 }
 export function fetchMetrics() {
-  return apiGet('/metrics');
+  return apiGet('/metrics').catch(() => demoMetrics());
 }
 export function fetchAnalytics() {
-  return apiGet('/analytics');
+  return apiGet('/analytics').catch(() => demoAnalytics());
 }
 export function fetchHealth() {
-  return apiGet('/health');
+  return apiGet('/health').catch(() => ({ status: 'demo', source: 'browser sample catalogue' }));
 }
 export function login(credentials) {
   return apiPost('/auth/login', credentials);

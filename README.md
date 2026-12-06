@@ -2,6 +2,8 @@
 
 A backend-engineering playground: a product search + autocomplete system where every major optimization is implemented alongside its naive baseline, so you can see *why* it exists, not just that a package is installed. MERN stack (MongoDB, Express, React, Node), Redis, BullMQ.
 
+The Vercel UI includes a small curated sample catalogue. Search, autocomplete, filters, pagination and the engineering dashboard continue to work in sample mode when the MongoDB-backed API is unavailable; the badge marks sample responses as `demo`.
+
 **Read `docs/IMPLEMENTATION_STATUS.md` first.** It's an honest, row-by-row audit of what's implemented, tested, and benchmarked versus what's written-but-unverified due to this project's development environment (no live Docker/MongoDB available during the build session — details there).
 
 ## What's actually demonstrated, with real numbers
