@@ -51,17 +51,17 @@ export default function SearchPage() {
 
   // Autocomplete
   useEffect(() => {
-    let active = true;
     if (!debouncedQuery.trim()) {
       setSuggestions([]);
-      return () => { active = false; };
+      return;
     }
     const cacheKey = `ac:${debouncedQuery}`;
     const cached = getCached(cacheKey);
     if (cached) {
       setSuggestions(cached.suggestions);
-      return () => { active = false; };
+      return;
     }
+    let active = true;
     fetchAutocomplete(debouncedQuery).then((data) => {
       if (!active) return;
       setCached(cacheKey, data);
@@ -74,7 +74,6 @@ export default function SearchPage() {
 
   // Search
   useEffect(() => {
-    let active = true;
     setStatus('loading');
 
     // Keep the URL shareable/bookmarkable.
@@ -90,8 +89,9 @@ export default function SearchPage() {
       setPagination(cached.pagination);
       setMeta(cached._meta);
       setStatus('done');
-      return () => { active = false; };
+      return;
     }
+    let active = true;
     fetchSearch(params)
       .then((data) => {
         if (!active) return;

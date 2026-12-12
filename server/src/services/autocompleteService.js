@@ -1,13 +1,8 @@
 const { Trie } = require('../algorithms/Trie');
-const { LinearAutocomplete } = require('../algorithms/LinearAutocomplete');
 const { termsBloomFilter } = require('./cacheService');
 const Product = require('../models/Product');
 
-// Trie is the production structure. LinearAutocomplete is kept only for the
-// benchmark suite (see benchmarks/trieVsLinear.js) - it is never used on the
-// live request path.
 const trie = new Trie();
-const linear = new LinearAutocomplete(); // benchmark-only
 
 let initialized = false;
 
@@ -75,7 +70,6 @@ function recordSearch(term) {
 
 module.exports = {
   trie,
-  linear,
   initFromTerms,
   isInitialized,
   getSuggestions,
